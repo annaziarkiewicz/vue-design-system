@@ -1,0 +1,51 @@
+import { useContext, useEffect, useState } from 'react'
+import { DocsContext, Meta, Source, useOf } from '@storybook/addon-docs/blocks'
+import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
+import * as Cardboard from './Cardboard.stories'
+
+<Meta of={Cardboard} />
+
+export const usage = `<template>
+    <Layout>
+        Content
+    </Layout>
+</template>
+
+<script lang="ts" setup>
+import { Cardboard as Layout } from 'vue-design-system'
+</script>`
+
+export const CardboardPage = () => {
+    const context = useContext(DocsContext)
+    const { story } = useOf(Cardboard.Default, ['story'])
+    const [globals, setGlobals] = useState(() => context.getStoryContext(story).globals)
+
+    useEffect(() => {
+        const update = event => setGlobals(event.globals)
+
+        context.channel.on(GLOBALS_UPDATED, update)
+
+        return () => context.channel.off(GLOBALS_UPDATED, update)
+    }, [context.channel])
+
+    return (
+        <div className="ds-story-theme sb-unstyled" data-theme={globals.backgrounds?.value || 'art'}>
+            <div className="ds-docs ds-docs--layout" data-grid={globals.backgrounds?.grid}>
+                <header className="ds-docs__header">
+                    <h1 className="ds-docs__header-title">Layout: Cardboard</h1>
+                    <div className="ds-docs__header-subtitle">
+                        {story.parameters.docs.description.component}
+                    </div>
+                </header>
+                <div className="ds-story__content">
+                    <div className="ds-code">
+                        <h2 className="ds-story__content-heading">Code example</h2>
+                        <Source language="html" code={usage} />
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+<CardboardPage />

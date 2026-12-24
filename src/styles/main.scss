@@ -1,0 +1,20 @@
+@use 'sass:meta';
+@use './variables' as *;
+@use './mixins' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+
+@include meta.load-css('./reset');
+
+body {
+    @include themes(background, $art: $color-milk-600, $light: $color-milk-100, $dark: $color-grey-500);
+    font-family: 'Ubuntu', sans-serif;
+    font-weight: 400;
+    @include themes(color, $art: $color-milk-100, $light: $color-grey-400, $dark: $color-sand-100);
+}
+
+::selection {
+    background: $color-grey-100;
+    color: $color-sand-300;
+    text-shadow: 1px 1px $color-milk-100;
+}

@@ -1,0 +1,20 @@
+import { Anchor, Meta, Story, useOf } from '@storybook/addon-docs/blocks'
+import * as Colors from './Colors.stories'
+
+<Meta of={Colors} />
+
+export const PalettePage = () => {
+    const { story } = useOf(Colors.Palette, ['story'])
+
+    return (
+        <div className="ds-palette-docs">
+            <Anchor storyId={story.id}>
+                <div className="docs-story">
+                    <Story of={Colors.Palette} inline />
+                </div>
+            </Anchor>
+        </div>
+    )
+}
+
+<PalettePage />

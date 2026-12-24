@@ -1,0 +1,57 @@
+{
+    "name": "vue-design-system",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "files": [
+        "dist/lib",
+        "src/styles"
+    ],
+    "main": "./dist/lib/index.js",
+    "types": "./dist/lib/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/lib/index.d.ts",
+            "import": "./dist/lib/index.js"
+        },
+        "./style.css": "./dist/lib/style.css",
+        "./styles/variables.scss": "./src/styles/_variables.scss",
+        "./styles/mixins.scss": "./src/styles/_mixins.scss"
+    },
+    "scripts": {
+        "dev": "storybook dev -p 6006",
+        "build": "storybook build",
+        "build:lib": "vite build --mode library && vue-tsc -p tsconfig.lib.json && tsc-alias -p tsconfig.lib.json",
+        "test": "vitest run",
+        "lint": "eslint . --ext .js,.ts,.vue",
+        "prepare": "npm run build:lib"
+    },
+    "peerDependencies": {
+        "vue": "^3.5.48"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@storybook/addon-docs": "^11.1.2",
+        "@storybook/addon-vitest": "^11.1.2",
+        "@storybook/vue3-vite": "^11.1.2",
+        "@types/node": "^25.9.13",
+        "@typescript-eslint/eslint-plugin": "^8.78.0",
+        "@typescript-eslint/parser": "^8.78.0",
+        "@vitejs/plugin-vue": "^6.1.2",
+        "@vitest/browser": "^4.1.12",
+        "@vitest/browser-playwright": "^4.1.12",
+        "eslint": "^10.17.0",
+        "eslint-plugin-vue": "^10.14.0",
+        "globals": "^17.15.1",
+        "playwright": "^1.66.1",
+        "sass": "^1.109.0",
+        "storybook": "^11.1.2",
+        "tsc-alias": "^1.9.12",
+        "typescript": "^6.0.3",
+        "vite": "^8.4.6",
+        "vitest": "^4.1.12",
+        "vue": "3.5.48",
+        "vue-eslint-parser": "^10.5.1",
+        "vue-tsc": "^3.4.5"
+    }
+}

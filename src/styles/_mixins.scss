@@ -1,0 +1,57 @@
+@use './variables' as *;
+
+@mixin themes($property, $art: null, $light: $art, $dark: $art) {
+    @if $art != null {
+        #{$property}: $art;
+    }
+
+    @if $light != null {
+        @container style(--theme: light) {
+            #{$property}: $light;
+        }
+    }
+
+    @if $dark != null {
+        @container style(--theme: dark) {
+            #{$property}: $dark;
+        }
+    }
+}
+
+@mixin focus-ring(
+    $color,
+    $radius: false,
+    $size: 4px
+) {
+    outline: none;
+
+    @if $color == none {
+        box-shadow: none;
+    } @else {
+        box-shadow: 0 0 0 $size $color;
+    }
+
+    @if $radius == true {
+        border-radius: 12px;
+    } @else if $radius == false {
+        border-radius: 0;
+    } @else {
+        border-radius: $radius;
+    }
+}
+
+@mixin result-details-heading-color {
+    @include themes(color, $art: $color-sand-400, $dark: $color-milk-300);
+
+    &--mint {
+        @include themes(color, $dark: #8ACFCA);
+    }
+
+    &--rose {
+        @include themes(color, $dark: #FFAAC8);
+    }
+
+    &--navy {
+        @include themes(color, $dark: #99C8EE);
+    }
+}
